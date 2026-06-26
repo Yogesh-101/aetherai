@@ -1,0 +1,63 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: var(--color-background-var);
+  --color-surface: var(--color-surface-var);
+  --color-primary: var(--color-primary-var);
+  --color-accent: var(--color-accent-var);
+  --color-primary-dark: var(--color-primary-dark-var);
+  --color-secondary-dark: var(--color-secondary-dark-var);
+  --color-card: var(--color-card-var);
+  --color-card-foreground: var(--color-card-foreground-var);
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, monospace;
+
+  --animate-spotlight: spotlight 2s ease .75s 1 forwards;
+}
+
+@keyframes spotlight {
+  0% {
+    opacity: 0;
+    transform: translate(-72%, -62%) scale(0.5);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%,-40%) scale(1);
+  }
+}
+
+@layer base {
+  :root {
+    --color-background-var: #F1F6F4;
+    --color-surface-var: #D9E8E2;
+    --color-primary-var: #FFC801;
+    --color-accent-var: #FF9932;
+    --color-primary-dark-var: #114C5A;
+    --color-secondary-dark-var: #172B36;
+    --color-card-var: #ffffff;
+    --color-card-foreground-var: #ffffff;
+  }
+  
+  .dark {
+    --color-background-var: #172B36;
+    --color-surface-var: #114C5A;
+    --color-primary-var: #FFC801;
+    --color-accent-var: #FF9932;
+    --color-primary-dark-var: #D9E8E2;
+    --color-secondary-dark-var: #F1F6F4;
+    --color-card-var: #1a3240;
+    --color-card-foreground-var: #172B36;
+  }
+
+  html { scroll-behavior: smooth; }
+  body {
+    background-color: var(--color-background-var);
+    color: var(--color-secondary-dark-var);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6, .font-heading {
+    font-family: var(--font-mono);
+  }
+}
+
